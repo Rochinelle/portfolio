@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronDown, Mail, Linkedin, Github, ExternalLink, Award, Briefcase, GraduationCap, User, Code, BarChart3, Database, Brain, LayoutDashboardIcon, CodeIcon, Rocket } from 'lucide-react';
+import { ChevronDown, Mail, Linkedin, Github, Award, GraduationCap, User, Code, BarChart3, Database, Brain, CodeIcon, Rocket, Download, Sparkles, ZapIcon, CodeSquare } from 'lucide-react';
 
 function App() {
   const [activeSection, setActiveSection] = useState('home');
@@ -31,452 +31,178 @@ function App() {
     element?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const cvText = `Makoukam Yvana Rochinelle
+Computer Science Graduate | Data Science and Machine Learning
+
+Email: rochinelley@gmail.com
+LinkedIn: https://www.linkedin.com/in/makoukam-yvana-rochinelle-b237a233a
+GitHub: https://github.com/Rochinelle
+
+Profile
+Computer Science graduate specializing in data science, machine learning, analytics, and practical software development.
+
+Skills
+Python, C++, SQL, Power BI, Excel, Pandas, NumPy, Scikit-learn, React, JavaScript
+
+Experience
+Graphics Designer and Web Developer — AFC
+Python Developer Intern — InternPe
+Data Science Intern — Oasis
+
+Education
+Bachelor of Science in Computer Science — KIIT, India
+`;
+
+  const downloadCV = () => {
+    const blob = new Blob([cvText], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Makoukam-Yvana-Rochinelle-CV.txt';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const projects = [
+    { title: 'Breast Cancer Classification', category: 'Machine Learning', description: 'A supervised learning system that evaluates diagnostic features to support accurate breast cancer tumor classification.', tags: ['Python', 'Scikit-learn', 'Pandas'], url: 'https://github.com/Rochinelle/Breast-Cancer-Prediction', icon: Brain },
+    { title: 'Customer Churn Analysis', category: 'Predictive Analytics', description: 'An end-to-end analysis of customer behavior, risk factors, and predictive models to identify likely churn.', tags: ['Python', 'ML', 'Matplotlib'], url: 'https://github.com/Rochinelle/Telco-Customer-Churn-Prediction-Analysis', icon: BarChart3 },
+    { title: 'DataViz Platform', category: 'Full-stack Application', description: 'A no-code analytics workspace that transforms uploaded datasets into interactive dashboards and actionable insights.', tags: ['React', 'Flask', 'SQLAlchemy'], url: 'https://data-viz-ashy.vercel.app/dashboard', icon: CodeIcon },
+    { title: 'Power BI Dashboard', category: 'Business Intelligence', description: 'A decision-focused dashboard delivering clear KPIs, trend analysis, and executive-ready visual reporting.', tags: ['Power BI', 'DAX', 'SQL'], url: 'https://github.com/Rochinelle/Telco-Customer-Churn-Prediction-Analysis/blob/main/Telco-dashboard.jpeg', icon: Database },
+  ];
+
   return (
-    <div className="bg-white text-gray-800 min-h-screen">
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md z-50 border-b border-gray-200">
-        <div className="container mx-auto px-6 py-4">
-          <div className="flex justify-between items-center">
-            <h1 className="text-xl font-bold text-blue-600">MYR</h1>
-            <div className="hidden md:flex space-x-8">
-              {[
-                { id: 'home', label: 'Home' },
-                { id: 'about', label: 'About' },
-                { id: 'projects', label: 'Projects' },
-                { id: 'experience', label: 'Experience' },
-                { id: 'education', label: 'Education' },
-                { id: 'contact', label: 'Contact' }
-              ].map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={`transition-colors duration-300 hover:text-blue-600 ${
-                    activeSection === item.id ? 'text-blue-600 font-medium' : 'text-gray-600'
-                  }`}
-                >
-                  {item.label}
-                </button>
+    <div className="portfolio-shell">
+      <header className="nav-shell">
+        <nav className="nav-inner" aria-label="Primary navigation">
+          <button className="brand-mark" onClick={() => scrollToSection('home')} aria-label="Go to home">
+            <span>MYR</span>
+          </button>
+          <div className="nav-links">
+            {['About', 'Projects', 'Experience', 'Education', 'Contact'].map((label) => (
+              <button key={label} onClick={() => scrollToSection(label.toLowerCase())}>{label}</button>
+            ))}
+          </div>
+          <a className="nav-cta" href="mailto:rochinelley@gmail.com">Let&apos;s talk <span>↗</span></a>
+        </nav>
+      </header>
+
+      <main>
+        <section id="home" className="hero-section">
+          <div className="hero-grid">
+            <div className="hero-copy">
+              <div className="availability"><span></span> Open to opportunities</div>
+              <p className="eyebrow">DATA SCIENCE · MACHINE LEARNING · SOFTWARE</p>
+              <h1>Makoukam Yvana<br /><em>Rochinelle.</em></h1>
+              <p className="hero-lead">I turn complex data into clear decisions and build intelligent products that create measurable impact.</p>
+              <div className="hero-actions">
+                <button className="primary-button" onClick={() => scrollToSection('projects')}>Explore my work <span>↘</span></button>
+                <button className="text-button" onClick={downloadCV}><Download size={17} /> Download CV</button>
+              </div>
+              <div className="hero-meta">
+                <div><strong>5+</strong><span>Core projects</span></div>
+                <div><strong>3</strong><span>Professional roles</span></div>
+                <div><strong>8+</strong><span>Certifications</span></div>
+              </div>
+            </div>
+
+            <div className="portrait-wrap">
+              <div className="portrait-accent accent-one"></div>
+              <div className="portrait-accent accent-two"></div>
+              <div className="portrait-card">
+                <img src="/portfolio/image/me1.jpg" alt="Makoukam Yvana Rochinelle" />
+                <div className="portrait-label"><span>Currently</span><strong>Computer Science Graduate</strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="section section-light">
+          <div className="section-shell">
+            <div className="section-heading">
+              <div><span>01</span><p>ABOUT</p></div>
+              <h2>Curious by nature.<br /><em>Analytical by practice.</em></h2>
+            </div>
+            <div className="about-grid">
+              <p className="about-lead">I’m a Computer Science graduate focused on transforming raw information into meaningful insight. My work sits at the intersection of data, machine learning, and thoughtful digital experiences.</p>
+              <div className="skills-grid">
+                {[{ icon: Code, title: 'Development', text: 'Python · C++ · SQL · React' }, { icon: BarChart3, title: 'Analytics', text: 'Power BI · Excel · Tableau' }, { icon: Brain, title: 'Machine Learning', text: 'Scikit-learn · Modeling' }, { icon: Database, title: 'Data', text: 'Pandas · NumPy · DAX' }].map(({ icon: Icon, title, text }) => (
+                  <article className="skill-card" key={title}><Icon size={22} /><h3>{title}</h3><p>{text}</p></article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className="section section-cream">
+          <div className="section-shell">
+            <div className="section-heading project-heading">
+              <div><span>02</span><p>SELECTED WORK</p></div>
+              <h2>Projects built to<br /><em>solve real problems.</em></h2>
+            </div>
+            <div className="project-grid">
+              {projects.map(({ title, category, description, tags, url, icon: Icon }, index) => (
+                <article className="project-card" key={title} onClick={() => window.open(url, '_blank', 'noopener,noreferrer')}>
+                  <div className={`project-visual visual-${index + 1}`}><div className="project-index">0{index + 1}</div><Icon size={46} strokeWidth={1.4} /></div>
+                  <div className="project-content">
+                    <p className="project-category">{category}</p>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                    <div className="tag-row">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                    <span className="project-link">View project <b>↗</b></span>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
-        </div>
-      </nav>
-
-      {/* Hero Section */}
-      <section id="home" className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-cyan-50">
-        <div className="container mx-auto px-6 text-center">
-          <div className="max-w-4xl mx-auto">
-            {/* Profile Photo */}
-            <div className="relative max-w-xs mx-auto mb-8">
-              <div className="aspect-square bg-gradient-to-br from-blue-400 to-cyan-400 rounded-full overflow-hidden shadow-2xl">
-                <img 
-                  src="/portfolio/image/me1.jpg" 
-                  alt="Makoukam Yvana Rochinelle" 
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              {/* Decorative elements */}
-              <div className="absolute -top-4 -right-4 w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full opacity-20"></div>
-              <div className="absolute -bottom-4 -left-4 w-12 h-12 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full opacity-20"></div>
-            </div>
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
-              Makoukam Yvana
-              <br />
-              Rochinelle
-            </h1>
-            <p className="text-xl md:text-2xl text-gray-600 mb-8 leading-relaxed">
-              Final Year Computer Science Student
-              <br />
-              <span className="text-blue-600 font-medium">Aspiring Data Science Master's Candidate</span>
-            </p>
-            <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto leading-relaxed">
-              Passionate about transforming data into actionable insights. Experienced in machine learning, 
-              data analysis, and building intelligent solutions that drive business value.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button 
-                onClick={() => scrollToSection('projects')}
-                className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-8 py-4 rounded-xl font-medium hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
-              >
-                View My Work
-              </button>
-              <button 
-                onClick={() => scrollToSection('contact')}
-                className="border-2 border-blue-600 text-blue-600 px-8 py-4 rounded-xl font-medium hover:bg-blue-600 hover:text-white transition-all duration-300"
-              >
-                Get In Touch
-              </button>
-            </div>
-          </div>
-          <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <ChevronDown className="w-6 h-6 text-gray-400" />
-          </div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="py-20 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-4xl font-bold text-center mb-16 text-gray-800">About Me</h2>
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-              <div className="md:col-span-2">
-                <div className="bg-gradient-to-br from-blue-100 to-cyan-200 p-8 rounded-2xl">
-                  <User className="w-12 h-12 text-blue-600 mb-4" />
-                  <h3 className="text-4xl font-bold mb-4 text-gray-800">My Journey</h3>
-                  <p className="text-grey-400 leading-relaxed text-xl">
-                    As a final-year Computer Science student with a passion for data science, I combine strong 
-                    technical skills with analytical thinking to solve complex problems. My journey spans across 
-                    machine learning, data analysis, and software development, with hands-on experience in both 
-                    academic projects and professional internships.
-                  </p>
-                </div>
-              </div>
-              <div className="md:col-span-2 mt-8">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div className="text-center p-6 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl">
-                  <Code className="w-10 h-10 text-blue-600 mx-auto mb-3" />
-                  <h4 className="font-bold text-gray-800 text-2xl">Programming</h4>
-                  <p className="text-m text-gray-600">Python, C++, SQL</p>
-                </div>
-                <div className="text-center p-6 bg-gradient-to-br from-cyan-50 to-cyan-100 rounded-xl">
-                  <BarChart3 className="w-10 h-10 text-cyan-600 mx-auto mb-3" />
-                  <h4 className="font-bold text-gray-800 text-2xl">Analytics</h4>
-                  <p className="text-m text-gray-600">Power BI</p>
-                </div>
-                <div className="text-center p-6 bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl">
-                  <Brain className="w-10 h-10 text-purple-600 mx-auto mb-3" />
-                  <h4 className="font-bold text-gray-800 text-2xl">AI/ML</h4>
-                  <p className="text-m text-gray-600">Scikit-learn</p>
-                </div>
-                <div className="text-center p-6 bg-gradient-to-br from-green-50 to-green-100 rounded-xl">
-                  <Database className="w-10 h-10 text-green-600 mx-auto mb-3" />
-                  <h4 className="font-bold text-gray-800 text-2xl">Data</h4>
-                  <p className="text-m text-gray-600">Pandas, NumPy</p>
-                </div>
-              </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section id="projects" className="py-20 bg-gradient-to-b from-gray-50 to-white">
-        <div className="container mx-auto px-6">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-4xl font-bold text-center mb-16 text-gray-800">Featured Projects</h2>
-            <div className="grid md:grid-cols-3 gap-8">
-              <div  onClick={() => window.open("https://github.com/Rochinelle/Breast-Cancer-Prediction", "_blank")} className="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div className="h-48 bg-gradient-to-br from-pink-400 to-purple-500 p-8 flex items-center justify-center">
-                  <Brain className="w-16 h-16 text-white" />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold mb-3 text-gray-800">Breast Cancer Classification</h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    Machine learning model to classify breast cancer tumors using diagnostic features. 
-                    Implemented various algorithms including SVM, Random Forest, and Neural Networks.
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    <span className="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">Python</span>
-                    <span className="px-3 py-1 bg-green-100 text-green-800 text-sm rounded-full">Scikit-learn</span>
-                    <span className="px-3 py-1 bg-purple-100 text-purple-800 text-sm rounded-full">Pandas</span>
-                  </div>
-                </div>
-              </div>
-
-              <div  onClick={() => window.open("https://github.com/Rochinelle/Telco-Customer-Churn-Prediction-Analysis?tab=readme-ov-file", "_blank")} className="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div className="h-48 bg-gradient-to-br from-blue-400 to-cyan-500 p-8 flex items-center justify-center">
-                  <BarChart3 className="w-16 h-16 text-white" />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold mb-3 text-gray-800">Telco Customer Churn Analysis</h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    Predictive analytics project to identify customers likely to churn. Used feature engineering 
-                    and ensemble methods to improve prediction accuracy.
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    <span className="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">Python</span>
-                    <span className="px-3 py-1 bg-orange-100 text-orange-800 text-sm rounded-full">ML models</span>
-                    <span className="px-3 py-1 bg-red-100 text-red-800 text-sm rounded-full">Matplotlib</span>
-                  </div>
-                </div>
-              </div>
-
-              <div  onClick={() => window.open("https://github.com/Rochinelle/Telco-Customer-Churn-Prediction-Analysis/blob/main/Telco-dashboard.jpeg", "_blank")}  className="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                
-                <div className="h-48 bg-gradient-to-br from-yellow-400 to-orange-500 p-8 flex items-center justify-center">
-                  <Database className="w-16 h-16 text-white" />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold mb-3 text-gray-800">Power BI Dashboard</h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    Interactive business intelligence dashboard providing comprehensive data visualization 
-                    and insights for decision-making processes.
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    <span className="px-3 py-1 bg-yellow-100 text-yellow-800 text-sm rounded-full">Power BI</span>
-                    <span className="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">DAX</span>
-                    <span className="px-3 py-1 bg-green-100 text-green-800 text-sm rounded-full">SQL</span>
-                  </div>
-                </div>
-              </div>
-
-              <div  onClick={() => window.open("https://data-viz-ashy.vercel.app/dashboard", "_blank")} className="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div className="h-48 bg-gradient-to-br from-purple-300 to-purple-500 p-8 flex items-center justify-center">
-                  <CodeIcon className="w-16 h-16 text-white" />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold mb-3 text-gray-800">DataViz app</h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    Full-stack data visualization tool that automatically transforms user-uploaded datasets into interactive dashboards and intelligent insights.
-                     it empowers users to explore their data without writing a single line of code.
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    <span className="px-3 py-1 bg-yellow-100 text-yellow-800 text-sm rounded-full">React</span>
-                    <span className="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">FlaskAPI</span>
-                    <span className="px-3 py-1 bg-green-100 text-green-800 text-sm rounded-full">SQLAlchemy</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/*  Collaborated projects */}
-      <section id="collaborated-projects" className="py-20 bg-gray-50">
-           <div className="container mx-auto px-6">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-4xl font-bold text-center mb-16 text-gray-800">Collaborated Projects</h2>
-            <div className="grid md:grid-cols-3 gap-8">
-              <div  onClick={() => window.open("https://github.com/Rochinelle/advan", "_blank")} className="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div className="h-48 bg-gradient-to-br from-red-300 to-blue-500 p-8 flex items-center justify-center">
-                  <Rocket className="w-16 h-16 text-white" />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold mb-3 text-gray-800">Advan</h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    Advan is a web platform designed to connect students and professionals with personalized opportunities for scholarships, internships, mentorship, and skill development. It features an intelligent talent pipeline system that links schools and companies, 
-                    a gap tracker to identify skill gaps, and tools for interview preparation and educational advancement.
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    <span className="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">ollama</span>
-                    <span className="px-3 py-1 bg-green-100 text-green-800 text-sm rounded-full">Node js</span>
-                    <span className="px-3 py-1 bg-purple-100 text-purple-800 text-sm rounded-full">React</span>
-                  </div>
-                </div>
-              </div>
-             </div>
-          </div>
-        </div>
         </section>
 
-      {/* Experience Section */}
-      <section id="experience" className="py-20 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl font-bold text-center mb-16 text-gray-800">Professional Experience</h2>
-            <div className="relative">
-              <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-400 to-cyan-400"></div>
-              
-              <div className="mb-12 relative">
-                <div className="flex items-start">
-                  <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-full p-3 relative z-10">
-                    <Code className="w-6 h-6 text-white" />
-                  </div>
-                  <div className="ml-8 bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl flex-1">
-                    <h3 className="text-xl font-bold text-gray-800 mb-2">Python Developer Intern</h3>
-                    <p className="text-blue-600 font-medium mb-3">InternPe</p>
-                    <p className="text-gray-600 leading-relaxed">
-                      Developed Python applications and scripts, worked on data processing pipelines, 
-                      and contributed to various software development projects using modern Python frameworks and libraries.
-                    </p>
-                    <a
-                      href="https://drive.google.com/file/d/1lsrMyQ17YIeduyxPf_YASoEd_s7QdbFY/view?usp=sharing"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-blue-700 hover:underline font-medium"
-                    >
-                      View Certificate →
-                    </a>
-                  </div>
-                </div>
-              </div>
+        <section id="experience" className="section section-light">
+          <div className="section-shell">
+            <div className="section-heading">
+              <div><span>03</span><p>EXPERIENCE</p></div>
+              <h2>Professional<br /><em>experience.</em></h2>
+            </div>
+            <div className="timeline">
+              <article className="timeline-item"><div className="timeline-date">Current</div><div className="timeline-main"><p>AFC</p><h3>Graphics Designer &amp; Web Developer</h3><span>Designed user-centered web interfaces and visual systems, collaborating with clients to deliver polished, practical digital solutions.</span></div></article>
+              <article className="timeline-item"><div className="timeline-date">2024</div><div className="timeline-main"><p>InternPe</p><h3>Python Developer Intern</h3><span>Developed Python applications, automated workflows, and contributed to data processing solutions using modern libraries.</span></div></article>
+              <article className="timeline-item"><div className="timeline-date">2023</div><div className="timeline-main"><p>Oasis</p><h3>Data Science Intern</h3><span>Performed exploratory analysis and reporting on analytical projects to uncover insights and support evidence-based decisions.</span></div></article>
+            </div>
+          </div>
+        </section>
 
-              <div className="mb-12 relative">
-                <div className="flex items-start">
-                  <div className="bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-full p-3 relative z-10">
-                    <BarChart3 className="w-6 h-6 text-white" />
-                  </div>
-                  <div className="ml-8 bg-gradient-to-br from-cyan-50 to-cyan-100 p-6 rounded-xl flex-1">
-                    <h3 className="text-xl font-bold text-gray-800 mb-2">Data Analyst Extern</h3>
-                    <p className="text-cyan-600 font-medium mb-3">Extern</p>
-                    <p className="text-gray-600 leading-relaxed">
-                      Analyzed complex datasets, created compelling visualizations, and provided data-driven 
-                      insights to support business decision-making processes through statistical analysis and reporting.
-                    </p>
-                    <a
-                      href="https://drive.google.com/file/d/1jz3Y84JldVu8BzxhADuXknZ2ble9dvqQ/view?usp=sharing"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-cyan-700 hover:underline font-medium"
-                    >
-                      View Certificate →
-                    </a>
-                  </div>
-                </div>
-              </div>
-              <div className="mb-12 relative">
-                <div className="flex items-start">
-                  <div className="bg-gradient-to-br from-purple-500 to-purple-400 rounded-full p-3 relative z-10">
-                    <Database className="w-6 h-6 text-white" />
-                  </div>
-                  <div className="ml-8 bg-gradient-to-br from-purple-100 to-purple-400 p-6 rounded-xl flex-1">
-                    <h3 className="text-xl font-bold text-gray-800 mb-2">Data Science Intern</h3>
-                    <p className="text-purple-600 font-medium mb-3">Oasis</p>
-                    <p className="text-gray-600 leading-relaxed">
-                      Analyzed complex datasets, created compelling visualizations, and provided data-driven 
-                      insights to support business decision-making processes through statistical analysis and reporting.
-                    </p>
-                      <a
-                        href="https://drive.google.com/drive/folders/1QPQu_xGT1zy6OuRbUjqTKycxgXMMA61X?usp=sharing"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm text-purple-700 hover:underline font-medium"
-                      >
-                        View Certificate →
-                      </a>
-                  </div>
-                </div>
+        <section id="education" className="section section-dark">
+          <div className="section-shell">
+            <div className="section-heading dark-heading">
+              <div><span>04</span><p>EDUCATION & CERTIFICATIONS</p></div>
+              <h2>Learning with<br /><em>long-term focus.</em></h2>
+            </div>
+            <div className="education-grid">
+              <article className="degree-card"><GraduationCap size={32} /><p>2023 — 2026</p><h3>Bachelor of Science in Computer Science</h3><span>Kalinga Institute of Industrial Technology, India</span></article>
+              <div className="certificate-grid">
+                {[['Data Science Professional', 'IBM · Coursera'], ['Data Analyst Externship', 'Extern'], ['AI Workshop', 'Professional Workshop'], ['Introduction to AI', 'Great Learning'], ['Leadership Skills', 'HEC Paris']].map(([name, issuer]) => (
+                  <article key={name} className="certificate-card"><Award size={18} /><div><h3>{name}</h3><p>{issuer}</p></div></article>
+                ))}
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Education Section */}
-      <section id="education" className="py-20 bg-gradient-to-b from-gray-50 to-white">
-        <div className="container mx-auto px-6">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-4xl font-bold text-center mb-16 text-gray-800">Education & Certifications</h2>
-            
-            <div className="mb-12">
-              <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-8 rounded-2xl text-center">
-                <GraduationCap className="w-12 h-12 mx-auto mb-4" />
-                <h3 className="text-2xl font-bold mb-2">Computer Science Student</h3>
-                <p className="text-blue-100 mb-4">Final Year • Aspiring Master's in Data Science</p>
-                <p className="text-blue-100">
-                  Strong foundation in algorithms, data structures, and software engineering with specialization in data science and machine learning.
-                </p>
-              </div>
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="bg-white p-6 rounded-xl shadow-lg border-t-4 border-blue-500 hover:shadow-xl transition-shadow duration-300">
-                <Award className="w-8 h-8 text-blue-500 mb-3" />
-                <h4 className="font-bold text-gray-800 mb-2">AI Workshop</h4>
-                <p className="text-gray-600 text-sm">Advanced artificial intelligence concepts and applications</p>
-                <a
-                        href="https://drive.google.com/drive/folders/14hemnaotD24RXKs3UJt9R7bIOPyc-qnV?usp=sharing"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm text-purple-700 hover:underline font-medium"
-                      >
-                        View Certificate →
-                      </a>
-              </div>
-
-              <div className="bg-white p-6 rounded-xl shadow-lg border-t-4 border-green-500 hover:shadow-xl transition-shadow duration-300">
-                <Award className="w-8 h-8 text-green-500 mb-3" />
-                <h4 className="font-bold text-gray-800 mb-2">Introduction to AI</h4>
-                <p className="text-gray-600 text-sm">Great Learning • Fundamental AI principles and techniques</p>
-                <a
-                        href="https://drive.google.com/file/d/1qWtZtTXhXcVRNPtRmr9iW-zai82cZOtr/view?usp=sharing"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm text-purple-700 hover:underline font-medium"
-                      >
-                        View Certificate →
-                      </a>
-              </div>
-
-              <div className="bg-white p-6 rounded-xl shadow-lg border-t-4 border-purple-500 hover:shadow-xl transition-shadow duration-300">
-                <Award className="w-8 h-8 text-purple-500 mb-3" />
-                <h4 className="font-bold text-gray-800 mb-2">Self Awareness</h4>
-                <p className="text-gray-600 text-sm">Coursera • Personal development and emotional intelligence</p>
-                <a
-                        href="https://drive.google.com/file/d/1dvGrsttdEh0oA-33CRL_gS3L5_nyowN8/view?usp=sharing"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm text-purple-700 hover:underline font-medium"
-                      >
-                        View Certificate →
-                      </a>
-              </div>
-
-              <div className="bg-white p-6 rounded-xl shadow-lg border-t-4 border-orange-500 hover:shadow-xl transition-shadow duration-300">
-                <Award className="w-8 h-8 text-orange-500 mb-3" />
-                <h4 className="font-bold text-gray-800 mb-2">Leadership Skills</h4>
-                <p className="text-gray-600 text-sm">HEC Paris (Coursera) • Building effective leadership capabilities</p>
-                <a
-                        href="https://drive.google.com/file/d/1r3IhjU2ijrQPtT0unXY6hoU0-m5cPI0E/view?usp=sharing"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm text-purple-700 hover:underline font-medium"
-                      >
-                        View Certificate →
-                      </a>
-              </div>
+        <section id="contact" className="contact-section">
+          <div className="section-shell contact-inner">
+            <p>HAVE A PROJECT IN MIND?</p>
+            <h2>Let&apos;s build something<br /><em>meaningful together.</em></h2>
+            <div className="contact-actions">
+              <a className="primary-button" href="mailto:rochinelley@gmail.com"><Mail size={18} /> Email me <span>↗</span></a>
+              <a className="social-button" href="https://www.linkedin.com/in/makoukam-yvana-rochinelle-b237a233a" target="_blank" rel="noreferrer"><Linkedin size={18} /> LinkedIn</a>
+              <a className="social-button" href="https://github.com/Rochinelle" target="_blank" rel="noreferrer"><Github size={18} /> GitHub</a>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* Contact Section */}
-      <section id="contact" className="py-20 bg-gradient-to-br from-blue-600 to-cyan-600 text-white">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl font-bold mb-8">Let's Connect</h2>
-            <p className="text-xl text-blue-100 mb-12 leading-relaxed max-w-2xl mx-auto">
-              I'm always excited to discuss data science opportunities, collaborate on projects, 
-              or explore potential research partnerships. Let's create something amazing together!
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-              <a 
-                href="mailto:rochinelley@gmail.com" 
-                className="flex items-center bg-white text-blue-600 px-8 py-4 rounded-xl font-medium hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
-              >
-                <Mail className="w-5 h-5 mr-3" />
-                Email Me
-              </a>
-              <a 
-                href="https://www.linkedin.com/in/makoukam-yvana-rochinelle-b237a233a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" 
-                className="flex items-center bg-blue-800 text-white px-8 py-4 rounded-xl font-medium hover:bg-blue-700 transition-all duration-300 transform hover:-translate-y-1"
-              >
-                <Linkedin className="w-5 h-5 mr-3" />
-                LinkedIn
-              </a>
-              <a 
-                href="https://github.com/Rochinelle" 
-                className="flex items-center bg-gray-800 text-white px-8 py-4 rounded-xl font-medium hover:bg-gray-700 transition-all duration-300 transform hover:-translate-y-1"
-              >
-                <Github className="w-5 h-5 mr-3" />
-                GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-gray-900 text-gray-300 py-12">
-        <div className="container mx-auto px-6 text-center">
-          <p className="mb-4">© 2025 Makoukam Yvana Rochinelle. All rights reserved.</p>
-          <p className="text-gray-500">Designed with passion for data science and innovation</p>
-        </div>
-      </footer>
+      <footer className="footer"><div><strong>MYR.</strong><p>© 2026 Makoukam Yvana Rochinelle</p><button onClick={() => scrollToSection('home')}>Back to top ↑</button></div></footer>
     </div>
   );
 }
