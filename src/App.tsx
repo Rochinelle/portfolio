@@ -111,7 +111,7 @@ Bachelor of Science in Computer Science — KIIT, India
               <div className="portrait-accent accent-one"></div>
               <div className="portrait-accent accent-two"></div>
               <div className="portrait-card">
-                <img src="/portfolio/image/me1.jpg" alt="Makoukam Yvana Rochinelle" />
+                <img src={`${import.meta.env.BASE_URL}image/me1.jpg`} alt="Makoukam Yvana Rochinelle" />
                 <div className="portrait-label"><span>Currently</span><strong>Computer Science Graduate</strong></div>
               </div>
             </div>
