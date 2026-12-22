@@ -79,7 +79,7 @@ function App() {
               <div className="portrait-accent accent-one"></div>
               <div className="portrait-accent accent-two"></div>
               <div className="portrait-card">
-                <img src={`${import.meta.env.BASE_URL}image/me1.jpeg`} alt="Makoukam Yvana Rochinelle" />
+                <img src={`${import.meta.env.BASE_URL}image/me1.jpg`} alt="Makoukam Yvana Rochinelle" />
                 <div className="portrait-label"><span>Currently</span><strong>Computer Science Graduate</strong></div>
               </div>
             </div>
