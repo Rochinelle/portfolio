@@ -6,7 +6,7 @@ function App() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'about', 'projects', 'experience', 'education', 'contact'];
+      const sections = ['home', 'about', 'projects', 'experience', 'education', 'awards', 'conferences', 'contact'];
       const scrollY = window.scrollY + 100;
 
       sections.forEach((section) => {
@@ -31,39 +31,7 @@ function App() {
     element?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const cvText = `Makoukam Yvana Rochinelle
-Computer Science Graduate | Data Science and Machine Learning
-
-Email: rochinelley@gmail.com
-LinkedIn: https://www.linkedin.com/in/makoukam-yvana-rochinelle-b237a233a
-GitHub: https://github.com/Rochinelle
-
-Profile
-Computer Science graduate specializing in data science, machine learning, analytics, and practical software development.
-
-Skills
-Python, C++, SQL, Power BI, Excel, Pandas, NumPy, Scikit-learn, React, JavaScript
-
-Experience
-Graphics Designer and Web Developer — AFC
-Python Developer Intern — InternPe
-Data Science Intern — Oasis
-
-Education
-Bachelor of Science in Computer Science — KIIT, India
-`;
-
-  const downloadCV = () => {
-    const blob = new Blob([cvText], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Makoukam-Yvana-Rochinelle-CV.txt';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  };
+  const cvUrl = `${import.meta.env.BASE_URL}Makoukam-Yvana-Rochinelle-CV.pdf`;
 
   const projects = [
     { title: 'Breast Cancer Classification', category: 'Machine Learning', description: 'A supervised learning system that evaluates diagnostic features to support accurate breast cancer tumor classification.', tags: ['Python', 'Scikit-learn', 'Pandas'], url: 'https://github.com/Rochinelle/Breast-Cancer-Prediction', icon: Brain },
@@ -80,7 +48,7 @@ Bachelor of Science in Computer Science — KIIT, India
             <span>MYR</span>
           </button>
           <div className="nav-links">
-            {['About', 'Projects', 'Experience', 'Education', 'Contact'].map((label) => (
+            {['About', 'Projects', 'Experience', 'Education', 'Awards', 'Conferences', 'Contact'].map((label) => (
               <button key={label} onClick={() => scrollToSection(label.toLowerCase())}>{label}</button>
             ))}
           </div>
@@ -98,7 +66,7 @@ Bachelor of Science in Computer Science — KIIT, India
               <p className="hero-lead">I turn complex data into clear decisions and build intelligent products that create measurable impact.</p>
               <div className="hero-actions">
                 <button className="primary-button" onClick={() => scrollToSection('projects')}>Explore my work <span>↘</span></button>
-                <button className="text-button" onClick={downloadCV}><Download size={17} /> Download CV</button>
+                <a className="text-button" href={cvUrl} download="Makoukam-Yvana-Rochinelle-CV.pdf"><Download size={17} /> Download CV</a>
               </div>
               <div className="hero-meta">
                 <div><strong>5+</strong><span>Core projects</span></div>
@@ -111,7 +79,7 @@ Bachelor of Science in Computer Science — KIIT, India
               <div className="portrait-accent accent-one"></div>
               <div className="portrait-accent accent-two"></div>
               <div className="portrait-card">
-                <img src={`${import.meta.env.BASE_URL}image/me1.jpg`} alt="Makoukam Yvana Rochinelle" />
+                <img src={`${import.meta.env.BASE_URL}image/me1.jpeg`} alt="Makoukam Yvana Rochinelle" />
                 <div className="portrait-label"><span>Currently</span><strong>Computer Science Graduate</strong></div>
               </div>
             </div>
@@ -185,6 +153,62 @@ Bachelor of Science in Computer Science — KIIT, India
                   <article key={name} className="certificate-card"><Award size={18} /><div><h3>{name}</h3><p>{issuer}</p></div></article>
                 ))}
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="awards" className="section section-light">
+          <div className="section-shell">
+            <div className="section-heading">
+              <div><span>05</span><p>AWARDS &amp; RECOGNITION</p></div>
+              <h2>Celebrating work<br /><em>shared with the community.</em></h2>
+            </div>
+            <article className="award-feature">
+              <div className="award-copy">
+                <Award size={28} />
+                <p className="project-category">Certificate of Achievement</p>
+                <h3>DataViz Project</h3>
+                <p>School of Computer Applications, KIIT Deemed to be University. Recognized through a university competition.</p>
+              </div>
+              <div className="award-gallery">
+                <figure><img src={`${import.meta.env.BASE_URL}image/image1.jpeg`} alt="Yvana presenting the DataViz App project poster at KIIT" /><figcaption>Presenting the DataViz App project</figcaption></figure>
+                <figure><img src={`${import.meta.env.BASE_URL}image/image2.jpeg`} alt="Yvana at the KIIT School of Computer Applications Project Expo 2026" /><figcaption>KIIT Project Expo 2026</figcaption></figure>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="conferences" className="section section-cream">
+          <div className="section-shell">
+            <div className="section-heading project-heading">
+              <div><span>06</span><p>CONFERENCES &amp; FORUMS</p></div>
+              <h2>Learning, connecting<br /><em>and sharing ideas.</em></h2>
+            </div>
+            <div className="conference-grid">
+              <article className="conference-card">
+                <a className="conference-preview" href={`${import.meta.env.BASE_URL}image/forum2.jpeg`} target="_blank" rel="noreferrer" aria-label="Open NAYEF 2026 certificate preview">
+                  <img src={`${import.meta.env.BASE_URL}image/forum2.jpeg`} alt="Certificate of Participation for National Youth Economic Forum (NAYEF 2026)" />
+                </a>
+                <div className="conference-content">
+                  <p className="project-category">2026 · Certificate of Participation</p>
+                  <h3>National Youth Economic Forum (NAYEF 2026)</h3>
+                  <p className="conference-meta"><strong>Organisations represented:</strong> Cameroon Youth Awards and UNDP Cameroon</p>
+                  <p>Participated in a national youth economic forum, reflecting my interests in entrepreneurship, youth empowerment, innovation and economic development.</p>
+                  <a className="primary-button conference-button" href={`${import.meta.env.BASE_URL}image/forum2.jpeg`} target="_blank" rel="noreferrer">View Certificate <span>↗</span></a>
+                </div>
+              </article>
+              <article className="conference-card">
+                <a className="conference-preview" href={`${import.meta.env.BASE_URL}image/forum1.jpeg`} target="_blank" rel="noreferrer" aria-label="Open Build With Africa certificate preview">
+                  <img src={`${import.meta.env.BASE_URL}image/forum1.jpeg`} alt="Certificate of Participation for Build With Africa: AI and Africa's Digital Future" />
+                </a>
+                <div className="conference-content">
+                  <p className="project-category">July 18, 2026 · Virtual Global Convening</p>
+                  <h3>Build With Africa: AI &amp; Africa&apos;s Digital Future</h3>
+                  <p className="conference-meta"><strong>Organiser:</strong> African Diaspora Youth Hub (ADYH)<br /><strong>Credential:</strong> Certificate of Participation</p>
+                  <p>Participated in a global convening focused on artificial intelligence, Africa&apos;s digital transformation and practical technological solutions.</p>
+                  <a className="primary-button conference-button" href={`${import.meta.env.BASE_URL}image/forum1.jpeg`} target="_blank" rel="noreferrer">View Certificate <span>↗</span></a>
+                </div>
+              </article>
             </div>
           </div>
         </section>
