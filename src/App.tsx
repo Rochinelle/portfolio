@@ -6,7 +6,7 @@ function App() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'about', 'projects', 'experience', 'education', 'awards', 'conferences', 'contact'];
+      const sections = ['home', 'about', 'projects', 'experience', 'education', 'awards', 'conferences', 'community', 'contact'];
       const scrollY = window.scrollY + 100;
 
       sections.forEach((section) => {
@@ -48,7 +48,7 @@ function App() {
             <span>MYR</span>
           </button>
           <div className="nav-links">
-            {['About', 'Projects', 'Experience', 'Education', 'Awards', 'Conferences', 'Contact'].map((label) => (
+            {['About', 'Projects', 'Experience', 'Education', 'Awards', 'Conferences', 'Community', 'Contact'].map((label) => (
               <button key={label} onClick={() => scrollToSection(label.toLowerCase())}>{label}</button>
             ))}
           </div>
@@ -207,6 +207,41 @@ function App() {
                   <p className="conference-meta"><strong>Organiser:</strong> African Diaspora Youth Hub (ADYH)<br /><strong>Credential:</strong> Certificate of Participation</p>
                   <p>Participated in a global convening focused on artificial intelligence, Africa&apos;s digital transformation and practical technological solutions.</p>
                   <a className="primary-button conference-button" href={`${import.meta.env.BASE_URL}image/forum1.jpeg`} target="_blank" rel="noreferrer">View Certificate <span>↗</span></a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="community" className="section section-light">
+          <div className="section-shell">
+            <div className="section-heading project-heading">
+              <div><span>07</span><p>COMMUNITY ENGAGEMENT</p></div>
+              <h2>Building connections.<br /><em>Making a difference.</em></h2>
+            </div>
+            <div className="conference-grid">
+              <article className="conference-card">
+                <a className="conference-preview" href={`${import.meta.env.BASE_URL}image/com.jpg`} target="_blank" rel="noreferrer" aria-label="Open HarmonY 2025 Certificate of Recognition">
+                  <img src={`${import.meta.env.BASE_URL}image/com.jpg`} alt="Certificate of Recognition for HarmonY 2025" />
+                </a>
+                <div className="conference-content">
+                  <p className="project-category">April 4, 2025 · Certificate of Recognition</p>
+                  <h3>HarmonY 2025 – A Collective Jamming Session</h3>
+                  <p className="conference-meta"><strong>Organisation:</strong> KIIT International Students’ Society<br /><strong>Role:</strong> Coordination Team Member<br /><strong>Location:</strong> Bhubaneswar, India</p>
+                  <p>Contributed to the coordination of a multicultural event celebrating music, dance and cultural unity. Collaborated within an international student community and received a Certificate of Recognition for my contributions.</p>
+                  <a className="primary-button conference-button" href={`${import.meta.env.BASE_URL}image/com.jpg`} target="_blank" rel="noreferrer">View Certificate <span>↗</span></a>
+                </div>
+              </article>
+              <article className="conference-card">
+                <a className="conference-preview" href={`${import.meta.env.BASE_URL}image/image4.jpeg`} target="_blank" rel="noreferrer" aria-label="Open Art of Giving Movement Certificate of Membership">
+                  <img src={`${import.meta.env.BASE_URL}image/image4.jpeg`} alt="Certificate of Membership for the Art of Giving Movement" />
+                </a>
+                <div className="conference-content">
+                  <p className="project-category">June 1, 2024 · Certificate of Membership</p>
+                  <h3>Art of Giving Movement</h3>
+                  <p className="conference-meta"><strong>Role:</strong> Member<br /><strong>Credential:</strong> Certificate of Membership</p>
+                  <p>Joined a movement promoting kindness, compassion, generosity and social responsibility.</p>
+                  <a className="primary-button conference-button" href={`${import.meta.env.BASE_URL}image/image4.jpeg`} target="_blank" rel="noreferrer">View Certificate <span>↗</span></a>
                 </div>
               </article>
             </div>
